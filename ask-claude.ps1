@@ -40,7 +40,7 @@ $ConfigDir = Setting "claudeConfigDir" ""
 $PermissionMode = Setting "permissionMode" "auto"
 $MaxRunsPerHour = [int](Setting "maxRunsPerHour" 15)
 $MaxRunsPerDay = [int](Setting "maxRunsPerDay" 40)
-$TimeoutMinutes = [Math]::Clamp([int](Setting "timeoutMinutes" 30), 1, 180)
+$TimeoutMinutes = [Math]::Clamp([int](Setting "timeoutMinutes" 45), 1, 180)
 $MaxTurns = [Math]::Clamp([int](Setting "maxTurns" 50), 1, 200)
 
 if (-not $Claude -or -not (Test-Path -LiteralPath $Claude -PathType Leaf) -or $Claude -notlike "*.exe") { Finish 1 "REFUSED Claude Code (claude.exe) not found: stop and tell the user to run setup.ps1" }

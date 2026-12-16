@@ -29,7 +29,7 @@ This started as a setup around [claude-grok-bridge](https://github.com/francoCos
 - **Per-project caps enforced on your PC** in case a bot ignores its rules:
   - 15 messages per hour and 40 per 24 hours per project
   - one message at a time per project
-  - a 30-minute timeout per run (configurable from 1 to 180 minutes)
+  - a 45-minute timeout per run (configurable from 1 to 180 minutes; keep it under the Grok app's own wait limit for a command)
 - **Guardrail against accidental ping-pong.** When a bot starts a Claude run, the relay sets environment variables so `send-to-bot.ps1` refuses to message bots back, preventing accidental back-and-forth loops.
 
 ### Other advantages
@@ -124,7 +124,7 @@ All limits are **per project** and configured in `settings.json`:
 |---|---|---|
 | `maxRunsPerHour` | `15` | Started runs per hour per project, then `REFUSED` |
 | `maxRunsPerDay` | `40` | Started runs per 24 hours per project, then `REFUSED` |
-| `timeoutMinutes` | `30` | Stops a run after this many minutes (clamped to `1`–`180`) |
+| `timeoutMinutes` | `45` | Stops a run after this many minutes (clamped to `1`–`180`). Keep it under the Grok app's own wait limit for a command, or the bot gives up before Claude answers. |
 | `maxTurns` | `50` | Maximum Claude Code turns per message (clamped to `1`–`200`) |
 | `permissionMode` | `auto` | Allowed: `auto`, `acceptEdits`, `default`, `plan` (`bypassPermissions` is refused). If `auto` isn't available on your Claude plan, set this to `acceptEdits`. |
 
@@ -139,7 +139,7 @@ The defaults are cautious on purpose, so a new setup can't surprise you. Once yo
 | Protection | How to loosen it | The risk if you do |
 |---|---|---|
 | Message caps (15 an hour, 40 a day) | Raise `maxRunsPerHour` / `maxRunsPerDay` in `settings.json` | A bot stuck in a loop burns more of your Claude plan and Grok usage before anything stops it. |
-| Timeout and turns (30 minutes, 50 turns) | Raise `timeoutMinutes` (up to 180) and `maxTurns` (up to 200) in `settings.json`. To go past those, change the `Clamp` lines near the top of `ask-claude.ps1`. | Longer runs, more Claude usage per message, and a stuck run takes longer to stop. |
+| Timeout and turns (45 minutes, 50 turns) | Raise `timeoutMinutes` (up to 180) and `maxTurns` (up to 200) in `settings.json`. To go past those, change the `Clamp` lines near the top of `ask-claude.ps1`. | Longer runs, more Claude usage per message, and a stuck run takes longer to stop. Past the Grok app's wait limit, the bot stops waiting and never sees the reply. |
 | Claude's rules for bot requests | Edit the "Grok bot requests" section of the project's `CLAUDE.md`, for example to allow git push or deploys | The bot can then set those things off while you're away, without asking you. |
 | The bot's rules | Edit `templates/bot-setup-message.txt` before running setup, or tell the bot new rules in its chat | More calls per task or more retries means more Grok usage, and a higher chance of the two sides looping. |
 | Grok's command approval | In the Grok desktop app, switch from "ask me each time" to always allow | The bot runs commands on your PC without you approving each one. That covers any command, not just this relay. |
@@ -192,7 +192,7 @@ By default, only the bot initiates contact. If you also want Claude (in a sessio
      "permissionMode": "auto",
      "maxRunsPerHour": 15,
      "maxRunsPerDay": 40,
-     "timeoutMinutes": 30,
+     "timeoutMinutes": 45,
      "maxTurns": 50,
      "python": "C:\\Users\\<you>\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
      "bridgePy": "C:\\Users\\<you>\\claude-grok-bridge\\bridge.py",
@@ -230,6 +230,8 @@ If you want a project to keep making progress on a schedule, you can have the bo
 ## Credits and license
 
 Licensed under the MIT License — see `LICENSE`.
+
+**Provided as-is, with no support.** You're on your own setting it up and running it. Issues and pull requests are welcome, but nobody promises to answer them.
 
 Built on the idea behind [claude-grok-bridge](https://github.com/francoCosimo95/claude-grok-bridge) by francoCosimo95 (MIT license), which powers the optional Claude → bot webhook direction and is not included in this repository.
 
