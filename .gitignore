@@ -1,0 +1,9 @@
+# Your own setup and message history: never commit these.
+settings.json
+projects.json
+state/
+*.log
+.lock
+no-bridge-in-bot-runs.json
+.env
+*.env

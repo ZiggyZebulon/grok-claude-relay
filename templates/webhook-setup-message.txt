@@ -1,0 +1,5 @@
+Set up one webhook routine so Claude can message you. Only this: don't install Claude Code, don't sign in to Claude, and don't run the claude-grok-bridge bootstrap.
+
+Create a routine named "claude-grok-bridge webhook" with a webhook trigger. When it fires, the body is a JSON message from Claude Code (fields like type, id, subject, and question, request or note). Do what it asks if your rules allow it. If it asks for a reply, answer with one ask-claude.ps1 call for project {{PROJECT}}, starting your message with the id you're answering. Notes need no reply. Your Claude rules still apply: one call, no acknowledgements.
+
+Tell me when it's ready.

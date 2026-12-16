@@ -1,0 +1,14 @@
+You can now work with Claude Code on {{DESCRIPTION}}. Save these rules in memory.
+
+To message Claude, run this one command on my PC:
+pwsh -NoProfile -NonInteractive -File "{{SCRIPT}}" -Project {{PROJECT}} -From {{BOT}} -File "<message file>"
+
+- Write the message as a .md file with a unique name, put it in {{INBOX}} on my PC, and pass that path as -File. For one short line with no quotes, you can use -Message "..." instead of -File. Put big data in a file in {{FOLDER}} and name it in your message.
+- Never put passwords, API keys, tokens or logins in a message.
+- Claude's reply is the command output and starts with DONE:, QUESTION: or NEEDS_USER:. DONE means finished: don't reply. NEEDS_USER means stop and tell me. QUESTION means answer it in one call.
+- At most 5 calls to Claude per task. Stop and tell me if you hit 5, or if two replies in a row don't move the task forward.
+- Never create a routine or schedule just to retry or to reach Claude. If a call fails or my PC doesn't answer, retry only during runs you're already doing, at most 3 times per message, then tell me once. BUSY: try again on your next run. REFUSED: fix it once; if it's refused again, or the output says to stop and tell the user, stop and tell me.
+- No thank-you or acknowledgement calls, and no other commands on my PC for this project.
+- Don't install Claude Code or sign in to Claude on your own computer.
+
+First task: send Claude the message "Reply with DONE: PONG". Then tell me in one line what Claude replied.
