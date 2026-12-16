@@ -132,6 +132,29 @@ Only **one message runs at a time per project** (enforced with `.lock` and `clau
 
 ---
 
+## Want to cook? Loosening the protections
+
+The defaults are cautious on purpose, so a new setup can't surprise you. Once you know how your bots behave, you can loosen any of these protections. The author runs looser settings on their own projects. Just know what each one is there for before you turn it off:
+
+| Protection | How to loosen it | The risk if you do |
+|---|---|---|
+| Message caps (15 an hour, 40 a day) | Raise `maxRunsPerHour` / `maxRunsPerDay` in `settings.json` | A bot stuck in a loop burns more of your Claude plan and Grok usage before anything stops it. |
+| Timeout and turns (30 minutes, 50 turns) | Raise `timeoutMinutes` (up to 180) and `maxTurns` (up to 200) in `settings.json`. To go past those, change the `Clamp` lines near the top of `ask-claude.ps1`. | Longer runs, more Claude usage per message, and a stuck run takes longer to stop. |
+| Claude's rules for bot requests | Edit the "Grok bot requests" section of the project's `CLAUDE.md`, for example to allow git push or deploys | The bot can then set those things off while you're away, without asking you. |
+| The bot's rules | Edit `templates/bot-setup-message.txt` before running setup, or tell the bot new rules in its chat | More calls per task or more retries means more Grok usage, and a higher chance of the two sides looping. |
+| Grok's command approval | In the Grok desktop app, switch from "ask me each time" to always allow | The bot runs commands on your PC without you approving each one. That covers any command, not just this relay. |
+| Permission mode | `bypassPermissions` is refused. To allow it, add it to the allowed list in `ask-claude.ps1` and set `permissionMode`. | Claude runs any command with no checks at all, while you're away. A bad or prompt-injected message can do anything your Windows account can. |
+| Key stripping | Shorten the environment-variable pattern in `ask-claude.ps1` (the line with `^ANTHROPIC_`) | Claude, and anything it runs, can see your keys and tokens. An `ANTHROPIC_API_KEY` also bills the API instead of your Claude plan. |
+| Reply checks (key check, 16,000-character cap) | Change `$SecretShape` or `$MaxReplyChars` in `ask-claude.ps1` | A reply that contains a key goes to the bot's cloud computer, and long replies give the bot more to read. |
+
+**We'd keep these on no matter what:**
+- **The folder and link checks.** They're what keep Claude's work inside your projects folder.
+- **The ping-pong guard** (`GROK_RELAY_BOT_RUN`). Without it, the bot and Claude can message each other in a loop.
+
+They cost you nothing day to day.
+
+---
+
 ## Files kept on your PC
 
 Everything stays in the relay folder, and `.gitignore` excludes all local state and configuration so none of it is committed to git:
