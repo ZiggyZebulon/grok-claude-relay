@@ -11,7 +11,7 @@ Grok bot ──(Grok desktop app runs ask-claude.ps1 on your PC)──▶ Claude
 Grok bot ◀─────────────(command output: Claude's final reply)─────────────┘
 ```
 
-This started as a setup around [claude-grok-bridge](https://github.com/francoCosimo95/claude-grok-bridge) by francoCosimo95 (MIT license), which still powers the optional Claude → bot direction.
+This started as a setup around [claude-grok-bridge](https://github.com/Spoki-App/claude-grok-bridge) by francoCosimo95 (MIT license), which still powers the optional Claude → bot direction.
 
 ---
 
@@ -174,7 +174,7 @@ Everything stays in the relay folder, and `.gitignore` excludes all local state 
 
 ## Optional: Claude messages the bot
 
-By default, only the bot initiates contact. If you also want Claude (in a session *you* started) to message a project's bot, you can pair this relay with the webhook client from [claude-grok-bridge](https://github.com/francoCosimo95/claude-grok-bridge) by francoCosimo95 (MIT license, not included here):
+By default, only the bot initiates contact. If you also want Claude (in a session *you* started) to message a project's bot, you can pair this relay with the webhook client from [claude-grok-bridge](https://github.com/Spoki-App/claude-grok-bridge) by francoCosimo95 (MIT license, not included here):
 
 1. Install Python 3 and download `claude-grok-bridge`.
 2. Paste `templates/webhook-setup-message.txt` into your bot's chat (replace `{{PROJECT}}` with the project name). The bot creates a webhook routine.
@@ -233,6 +233,6 @@ Licensed under the MIT License — see `LICENSE`.
 
 **Provided as-is, with no support.** You're on your own setting it up and running it. Issues and pull requests are welcome, but nobody promises to answer them.
 
-Built on the idea behind [claude-grok-bridge](https://github.com/francoCosimo95/claude-grok-bridge) by francoCosimo95 (MIT license), which powers the optional Claude → bot webhook direction and is not included in this repository.
+Built on the idea behind [claude-grok-bridge](https://github.com/Spoki-App/claude-grok-bridge) by francoCosimo95 (MIT license), which powers the optional Claude → bot webhook direction and is not included in this repository.
 
 Not affiliated with Anthropic or xAI.
